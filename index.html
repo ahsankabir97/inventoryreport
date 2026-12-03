@@ -369,6 +369,9 @@ tbody tr:nth-child(even){background:rgba(26,79,160,.13);}
 tbody td{padding:5px 8px;vertical-align:middle;text-align:center;font-weight:600;font-size:12px;font-family:'Merriweather',serif;color:var(--text);white-space:nowrap;}
 .ts{font-family:'Merriweather',serif;color:var(--teal);font-size:12px;font-weight:700;white-space:nowrap;letter-spacing:.2px;}
 .tn{font-weight:700;color:var(--text);font-size:12px;font-family:'Merriweather',serif;white-space:nowrap;min-width:240px;}
+.tk-chip{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:10px;background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.4);color:#be185d;font:800 10.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.2px;}
+.tk-chip .tk-cl{color:#6b7fa6;font-weight:700;}
+.tk-sub{margin-top:2px;font:700 10px 'Plus Jakarta Sans',sans-serif;color:#be185d;letter-spacing:.2px;white-space:nowrap;line-height:1.2;}
 .tbr{font-size:10px;color:var(--purple);font-weight:700;white-space:nowrap;font-family:'Merriweather',serif;}
 .tm{color:var(--text2);font-size:12px;font-weight:600;white-space:nowrap;font-family:'Merriweather',serif;}
 .tt{font-size:12px;color:var(--accent2);white-space:nowrap;font-family:'Merriweather',serif;font-weight:700;letter-spacing:.2px;}
@@ -394,8 +397,8 @@ tbody td{padding:5px 8px;vertical-align:middle;text-align:center;font-weight:600
 .ab.d:hover{background:var(--teal);color:#fff;}
 .ab.x{color:var(--red);border-color:rgba(198,40,40,.2);background:rgba(198,40,40,.05);}
 .ab.x:hover{background:#c62828;color:#fff;border-color:#c62828;}
-.ab.p{color:var(--orange);border-color:rgba(239,108,0,.2);background:rgba(239,108,0,.06);}
-.ab.p:hover{background:var(--orange);color:#fff;border-color:var(--orange);}
+.ab.p{color:#1f4fb2;border-color:rgba(31,79,178,.25);background:rgba(31,79,178,.07);}
+.ab.p:hover{background:#1f4fb2;color:#fff;border-color:#1f4fb2;}
 .ab.r{color:var(--teal);border-color:rgba(0,119,182,.2);background:rgba(0,119,182,.06);}
 .ab.r:hover{background:var(--teal);color:#fff;border-color:var(--teal);}
 .ab.restore{color:#16a34a;border-color:rgba(22,163,74,.25);background:rgba(22,163,74,.07);}
@@ -552,8 +555,9 @@ tbody td{padding:5px 8px;vertical-align:middle;text-align:center;font-weight:600
 }
 
 mark{background:rgba(59,130,246,.2);color:var(--accent);border-radius:2px;padding:0 1px;font-weight:800;}
-tr.provided-highlight,tr.provided-highlight td{background:rgba(239,108,0,.36) !important;}
-tr.provided-highlight:hover,tr.provided-highlight:hover td{background:rgba(239,108,0,.44) !important;}
+tr.provided-highlight,tr.provided-highlight td{background:#e3f6e8 !important;}
+tr.provided-highlight td:first-child{box-shadow:inset 5px 0 0 #16a34a !important;}
+tr.provided-highlight:hover,tr.provided-highlight:hover td{background:#d3f0dc !important;}
 ::-webkit-scrollbar{width:5px;height:5px;}
 ::-webkit-scrollbar-track{background:rgba(221,232,248,.5);}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
@@ -855,6 +859,38 @@ tr.provided-highlight:hover,tr.provided-highlight:hover td{background:rgba(239,1
 .del-reason-confirm{flex:1;padding:11px;background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;border:none;border-radius:9px;font-family:'outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 3px 12px rgba(185,28,28,.25);}
 .del-reason-confirm:hover{box-shadow:0 5px 20px rgba(185,28,28,.4);transform:translateY(-1px);}
 
+/* ===== ADMIN-ONLY BADGE DELETE ICON + MODAL ===== */
+.bd-pagebtn{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:5px 11px;background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;border:none;border-radius:8px;font-family:'outfit',sans-serif;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(185,28,28,.3);white-space:nowrap;transition:all .18s;}
+.bd-pagebtn:hover{box-shadow:0 5px 18px rgba(185,28,28,.45);transform:translateY(-1px);}
+.sh .bd-pagebtn{margin-left:0;}
+/* sidebar: full labels + full numbers */
+.sidebar .tab .tab-label{overflow:visible !important;text-overflow:clip !important;flex:0 1 auto;}
+.sidebar .tab .badge{flex-shrink:0 !important;margin-left:auto;}
+#bdModal{position:fixed;inset:0;z-index:5200;background:rgba(10,25,60,.6);display:none;align-items:center;justify-content:center;backdrop-filter:blur(5px);}
+#bdModal.open{display:flex;}
+.bd-box{background:#fff;border-radius:16px;padding:20px 22px 18px;width:min(1500px,98vw);height:94vh;max-height:94vh;display:flex;flex-direction:column;box-shadow:0 16px 56px rgba(0,0,0,.3);animation:pop .18s ease both;font-family:'Plus Jakarta Sans',sans-serif;}
+.bd-title{font-family:'outfit',sans-serif;font-size:16px;font-weight:800;color:#b91c1c;display:flex;align-items:center;gap:8px;}
+.bd-sub{font-size:11.5px;color:var(--muted);margin:3px 0 12px;line-height:1.5;}
+.bd-ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px;}
+.bd-ctrl label{font-size:11.5px;font-weight:700;color:var(--text2);display:flex;align-items:center;gap:6px;}
+.bd-ctrl select,.bd-ctrl input[type=text],.bd-ctrl input[type=date]{padding:6px 9px;border:1.5px solid var(--border);border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;color:var(--text);background:#fff;outline:none;}
+.bd-list{flex:1 1 auto;min-height:0;overflow:auto;border:1.5px solid var(--border);border-radius:10px;}
+.bd-list table{width:100%;border-collapse:collapse;font-size:11.5px;}
+.bd-list th{position:sticky;top:0;background:#eaf1fc;color:var(--text2);text-align:left;padding:7px 9px;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;z-index:1;}
+.bd-list td{white-space:nowrap;padding:6px 9px;border-top:1px solid rgba(26,79,160,.08);font-weight:600;color:var(--text);}
+.bd-list tr.bd-locked td{opacity:.5;background:rgba(16,185,129,.07);}
+.bd-list tr:hover:not(.bd-locked) td{background:rgba(239,68,68,.06);}
+.bd-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;}
+.bd-info{font-size:12px;font-weight:700;color:var(--text2);margin-right:auto;}
+.bd-btn{padding:9px 16px;border-radius:9px;border:none;font-family:'outfit',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .2s;}
+.bd-btn.cancel{background:rgba(221,232,248,.9);color:var(--text2);border:1px solid var(--border);}
+.bd-btn.sel{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;}
+.bd-btn.all{background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;box-shadow:0 3px 12px rgba(185,28,28,.25);}
+.bd-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;}
+
+
+
+
 /* === LAN UNIFIED PANEL === */
 .lan-unified-wrap{padding:4px 0 0;}
 .lan-ctrl-card{
@@ -1019,6 +1055,13 @@ td.ts{user-select:none;-webkit-user-select:none;}
 .tbl-wrap thead tr{background:none;}
 /* inside popups the header sticks to the popup's own scroll area */
 .mbg .tbl-wrap thead th,#serialHistBody thead th{top:0 !important;}
+#serialHistBody{overflow-x:hidden !important;}
+#serialHistBody table{width:100% !important;min-width:0 !important;table-layout:auto !important;}
+#serialHistBody table th,#serialHistBody table td{white-space:normal !important;padding:6px 7px !important;overflow-wrap:break-word;}
+#serialHistBody table td.sh-det{text-align:left !important;line-height:1.45;overflow-wrap:anywhere;width:100%;}
+#serialHistBody table td.tt,#serialHistBody table td.tt *{white-space:nowrap !important;}
+@media (min-width:700px){#serialHistBody table td:not(.sh-det){white-space:nowrap !important;}}
+@media (max-width:520px){#serialHistBody table th,#serialHistBody table td{padding:5px 3px !important;font-size:10px !important;}#serialHistBody table td.tt span{display:none;}}
 
 /* ===== Clipped cells: width of ~a client code, click to see everything ===== */
 .cell-clip{display:inline-block;max-width:var(--clip,16ch);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;cursor:pointer;border-bottom:none;}
@@ -1175,9 +1218,171 @@ tbody td,table,thead th{border-color:rgba(111,154,224,.26) !important;}
 .sidebar .tab.active:hover{transform:translateY(-2px) !important;}
 .sidebar .tab:hover .tab-label{letter-spacing:.8px !important;}
 </style>
-<script>if(window.parent===window){var st=document.createElement("style");st.textContent=".inv-back-btn,.back-row{display:none !important}";document.head.appendChild(st);}</script>
+<style id="manage-compact">
+/* ===== Manage System: compact header + richer buttons ===== */
+#manageContent{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:0;}
+#manageContent>.sh{flex:0 0 auto;margin:0 0 10px !important;}
+#manageContent>.sh .st{font-size:17px;}
+#manageContent>.manage-subtabs{flex:1 1 auto;margin:0 0 10px !important;gap:6px;}
+#manageContent>[id^="msub-panel-"]{flex:0 0 100%;min-width:0;}
+.manage-subtab{
+  padding:6px 14px;font-size:12px;border-radius:999px;gap:6px;
+  color:#1a3a7a;border:1.5px solid rgba(26,79,160,.28);
+  background:linear-gradient(180deg,#ffffff 0%,#e8f1ff 100%);
+  box-shadow:0 2px 6px rgba(26,79,160,.14),inset 0 1px 0 #fff;
+}
+.manage-subtab svg{color:#1a6fd0;}
+.manage-subtab:hover:not(.active){
+  background:linear-gradient(180deg,#f4f9ff 0%,#d6e8ff 100%);
+  border-color:#1a6fd0;color:#0b3a85;
+  box-shadow:0 3px 10px rgba(26,79,160,.25),inset 0 1px 0 #fff;
+}
+.manage-subtab.active{
+  color:#fff;border-color:#0a4a9a;
+  background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 50%),linear-gradient(135deg,#1a4fa0 0%,#0077b6 100%);
+  box-shadow:0 4px 14px rgba(0,119,182,.45),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.manage-subtab.active svg{color:#fff;}
+.manage-subtab .subtab-badge{padding:1px 7px;font-size:9.5px;border-radius:999px;background:#1a4fa0;color:#fff;box-shadow:0 1px 3px rgba(26,79,160,.4);}
+.manage-subtab.active .subtab-badge{background:#fff;color:#0a4a9a;}
+/* Unassigned header row */
+#msub-panel-unassigned>.sh{margin-bottom:8px !important;gap:6px;}
+#msub-panel-unassigned .st{font-size:14.5px !important;}
+#msub-panel-unassigned .sw{display:flex;align-items:center;gap:8px;}
+#unSearch{width:190px !important;padding:5px 12px !important;font-size:12px !important;border-radius:999px !important;
+  box-shadow:0 2px 6px rgba(26,79,160,.10),inset 0 1px 2px rgba(26,79,160,.06);}
+#unBulkDelBtn{margin-left:0 !important;padding:6px 14px !important;font-size:12px !important;border-radius:999px !important;gap:6px;
+  letter-spacing:.3px;border:1px solid #9b1111 !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,0) 52%),linear-gradient(180deg,#ff5d5d 0%,#d81b2a 100%) !important;
+  box-shadow:0 3px 10px rgba(216,27,42,.40),inset 0 1px 0 rgba(255,255,255,.5) !important;}
+#unBulkDelBtn:hover{filter:brightness(1.08) saturate(1.1);}
+#msub-panel-unassigned .tbl-wrap{margin-top:0;overflow-x:auto;}
+#unWrap table td,#unWrap table th{white-space:nowrap;}
+#unWrap .ar{flex-wrap:nowrap !important;justify-content:center;gap:4px;}
+#unWrap .ar .ab{padding:3px 9px;flex:0 0 auto;}
+#unWrap table.un-fixed{table-layout:fixed;width:100%;min-width:900px;}
+#unWrap .un-w-n{width:46px;}
+#unWrap .un-w-s{width:150px;}
+#unWrap .un-w-d{width:112px;}
+#unWrap .un-w-a{width:300px;}
+#unWrap .un-w-x{width:56px;}
+#unWrap table.un-fixed td{overflow:hidden;text-overflow:ellipsis;}
+#unWrap table.un-fixed td:nth-child(5){white-space:normal;word-break:break-word;}
+/* buttons stay perfectly still: no move / shrink on hover or press */
+#unWrap .ab,#unWrap .ab:hover,#unWrap .ab:active,#unWrap .ab:focus{transform:none !important;transition:none !important;animation:none !important;}
+#unWrap .ab:not(.x){min-width:62px;text-align:center;}
+#unWrap .ab.x{min-width:0 !important;width:30px;height:26px;padding:0 !important;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;}
+#unWrap td.tm{white-space:normal;}
+#unWrap td.tm[style*="nowrap"]{white-space:nowrap;}
+@media (max-width:760px){#manageContent>.sh{flex:0 0 100%;}}
+</style>
+<style id="no-blink">
+html body .glass-all.glass-all,html body .glass-del.glass-del{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;}
+html body .glass-all.glass-all:hover:not(:disabled),html body .glass-del.glass-del:hover:not(:disabled){filter:none !important;}
+/* ===== No blinking / pulsing on buttons, icons, badges, status labels ===== */
+button,button *,.ab,[role="button"],a[class*="btn"],input[type="button"],input[type="submit"],
+.badge,.tbl-badge,.nav-count-badge,.tab-rt-count,.dash-chart-badge,.subtab-badge,
+.rt-running-live,.rt-status-btn,.status,.status-working,.tag-e,
+.fb-dot,.live-dot,.sync-indicator,.glass-all,.glass-del,
+i.ti:not([class*="loader"]),svg:not([class*="spin"]){
+  animation:none !important;
+}
+.nav-count-badge::before,.nav-count-badge::after,.tab-rt-count::before,.tab-rt-count::after,
+button::before,button::after,.ab::before,.ab::after{animation:none !important;}
+#syncDot .live-dot,#syncDot.shimmer-sync .live-dot{animation:none !important;}
+/* keep loading spinners spinning (they are not blinking) */
+.ti-loader-2,[class*="spin"]{animation:spin 1s linear infinite !important;}
+</style>
+<style id="eng-rows-da-theme">
+/* ===== Engineer pages: Provided rows blue, every other row white ===== */
+#engPagesContainer tbody tr:not(.provided-highlight),
+#engPagesContainer tbody tr:not(.provided-highlight) td{background:#ffffff !important;}
+#engPagesContainer tbody tr:not(.provided-highlight):hover,
+#engPagesContainer tbody tr:not(.provided-highlight):hover td{background:#f3f8ff !important;}
+#engPagesContainer tbody tr.provided-highlight,
+#engPagesContainer tbody tr.provided-highlight td{background:#e3f6e8 !important;}
+#engPagesContainer tbody tr.provided-highlight:hover,
+#engPagesContainer tbody tr.provided-highlight:hover td{background:#d3f0dc !important;}
+#engPagesContainer tbody tr.provided-highlight td:first-child{box-shadow:inset 5px 0 0 #16a34a !important;}
+
+</style>
+<style id="del-icons-search">
+/* ===== Every row-delete button = same small red glossy square with a white trash icon ===== */
+html body button[onclick*="delDev("],html body button[onclick*="delDone("],html body button[onclick*="delPool("],html body button[onclick*="permDeleteItem("],html body button[onclick*="deleteLanHistEntry("],html body button[onclick*="deleteLanOthersHistEntry("]{
+  display:inline-flex !important;align-items:center;justify-content:center;
+  width:30px !important;min-width:30px !important;height:26px !important;padding:0 !important;margin:0 !important;
+  font-size:0 !important;line-height:0 !important;color:transparent !important;text-shadow:none !important;
+  border-radius:8px !important;border:1px solid #b91c1c !important;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 52%),linear-gradient(180deg,#ff6b6b 0%,#e11d2e 100%) !important;
+  box-shadow:0 3px 8px rgba(225,29,46,.40),inset 0 1px 0 rgba(255,255,255,.5) !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;filter:none !important;transform:none !important;
+}
+html body button[onclick*="delDev("]::before,html body button[onclick*="delDone("]::before,html body button[onclick*="delPool("]::before,html body button[onclick*="permDeleteItem("]::before,html body button[onclick*="deleteLanHistEntry("]::before,html body button[onclick*="deleteLanOthersHistEntry("]::before{content:'';display:block;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 6 5 6 21 6'/%3E%3Cpath d='M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6'/%3E%3Cpath d='M10 11v6'/%3E%3Cpath d='M14 11v6'/%3E%3Cpath d='M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2'/%3E%3C/svg%3E") center/contain no-repeat;}
+html body button[onclick*="delDev("]:hover,html body button[onclick*="delDone("]:hover,html body button[onclick*="delPool("]:hover,html body button[onclick*="permDeleteItem("]:hover,html body button[onclick*="deleteLanHistEntry("]:hover,html body button[onclick*="deleteLanOthersHistEntry("]:hover{filter:brightness(1.08) saturate(1.1) !important;}
+/* Search box on Done List / Deleted Items (same look as the Unassigned search) */
+.pg-search{width:200px;padding:5px 12px;font-size:12px;background:rgba(255,255,255,.95);border:1.5px solid var(--border2);color:var(--text);border-radius:999px;outline:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;box-shadow:0 2px 6px rgba(26,79,160,.10),inset 0 1px 2px rgba(26,79,160,.06);}
+.pg-search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow);}
+.pg-search,#unSearch,#sb,.eng-search{color:#14265e !important;-webkit-text-fill-color:#14265e;}
+.pg-search::placeholder,#unSearch::placeholder{color:#7a8fb5 !important;-webkit-text-fill-color:#7a8fb5;opacity:1;}
+#page-done .sw,#page-deleted-view .sw{display:flex;align-items:center;gap:8px;}
+</style>
+<style id="inv-prov-tweaks">
+/* Inventory Report: Provided row tweaks */
+html body .ab.ab-shift-sm{padding:2px 6px !important;font-size:.58rem !important;min-height:0 !important;height:auto !important;line-height:1.3 !important;border-radius:6px !important;}
+html body td.ts.ts-prov,html body td.ts.ts-prov *,html body tr.provided-highlight td.ts,html body tr.provided-highlight td.ts *,html body tr[data-status="Provided"] td.ts,html body tr[data-status="Provided"] td.ts *{color:#ef6c00 !important;}
+html body .ab.r{color:#ef6c00 !important;border-color:rgba(239,108,0,.3) !important;background:rgba(239,108,0,.08) !important;}
+html body .ab.r:hover{background:#ef6c00 !important;color:#fff !important;border-color:#ef6c00 !important;}
+html body .ab.p{color:#1f4fb2 !important;}
+html body .ab.p:hover{color:#fff !important;}
+</style>
 </head>
 <body>
+<script>(function(){
+ if(window.__glassInit)return;window.__glassInit=1;
+ var G='html body .glass-all.glass-all';
+ var css=G+'{background:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.06) 46%,rgba(255,255,255,0) 52%),linear-gradient(180deg,rgb(var(--gc)) 0%,rgb(var(--gd)) 100%) !important;border:1px solid rgba(255,255,255,.38) !important;color:var(--gt,#fff) !important;-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.18),0 3px 8px rgba(var(--gs),var(--ga)) !important;text-shadow:none;}'
+ +G+':hover:not(:disabled){filter:brightness(1.12) saturate(1.1);}'
+ +G+':disabled{opacity:.5;}'
+ +'html body .glass-del.glass-del{background:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.05) 46%,rgba(255,255,255,0) 52%),linear-gradient(180deg,rgb(239,68,68) 0%,rgb(220,38,38) 100%) !important;border:1px solid rgba(255,255,255,.4) !important;color:#fff !important;-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.18),0 3px 8px rgba(220,38,38,.35) !important;text-shadow:none;}'
+ +'html body .glass-del.glass-del:hover:not(:disabled){filter:brightness(1.15);}html body .glass-del.glass-del:disabled{opacity:.5;}html body .glass-del.glass-del *{color:inherit;}';
+ var st=document.createElement('style');st.id='glass-css';st.textContent=css;(document.head||document.documentElement).appendChild(st);
+ var RX=/delet|trash|\uD83D\uDDD1|clear all/i, NX=/cancel|close|back|^no$/i;
+ function isDel(el,t){
+  if(NX.test(t))return false;
+  var s=[t,el.title||'',el.getAttribute('aria-label')||'',el.id||'',typeof el.className==='string'?el.className:'',el.getAttribute('onclick')||''].join(' ');
+  if(RX.test(s))return true;
+  var h=el.innerHTML||'';return h.indexOf('fa-trash')>-1||h.indexOf('M10 11v6')>-1||h.indexOf('M19 6l-1 14')>-1;
+ }
+ function rgb(str){var m=/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s\/]+([\d.]+))?/.exec(str||'');return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null;}
+ var SEL='button,.ab,[role="button"],a[class*="btn"],input[type="button"],input[type="submit"],.badge,.nav-count-badge,.tbl-badge,.dash-chart-badge,.tab-rt-count';
+ function run(){
+  try{document.querySelectorAll(SEL).forEach(function(el){
+   var t=(el.textContent||'').trim();
+   if(t.length>40||el.children.length>4){if(el.classList.contains('glass-all')||el.classList.contains('glass-del'))el.classList.remove('glass-all','glass-del');return;}
+   if((el.classList.contains('glass-all')&&el.style.getPropertyValue('--gc'))||el.classList.contains('glass-del'))return;
+   if(el.classList.contains('glass-all'))el.classList.remove('glass-all');
+   if(isDel(el,t)){el.classList.add('glass-del');return;}
+   if(el.classList.contains('glass-del'))el.classList.remove('glass-del');
+   var cs=getComputedStyle(el),c=null;
+   if(cs.backgroundImage&&cs.backgroundImage!=='none')c=rgb(cs.backgroundImage);
+   if(!c||c[3]<.5){var b=rgb(cs.backgroundColor);c=(b&&b[3]>=.5)?b:null;}
+   if(!c)return;
+   var lum=(0.299*c[0]+0.587*c[1]+0.114*c[2])/255,light=lum>0.72;
+   var k1=1,k2=light?1:0.95;
+   el.style.setProperty('--gc',Math.round(c[0]*k1)+','+Math.round(c[1]*k1)+','+Math.round(c[2]*k1));
+   el.style.setProperty('--gd',Math.round(c[0]*k2)+','+Math.round(c[1]*k2)+','+Math.round(c[2]*k2));
+   el.style.setProperty('--gt',light?'#0f2a5c':'#fff');
+   el.style.setProperty('--gts','none');
+   el.style.setProperty('--gs',light?'15,42,92':c[0]+','+c[1]+','+c[2]);
+   el.style.setProperty('--ga',light?'.22':'.4');
+   el.classList.add('glass-all');
+  });}catch(e){}
+ }
+ var t=0;function soon(){if(t)return;t=1;Promise.resolve().then(function(){t=0;run();});}
+ try{new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+ setInterval(soon,2000);document.addEventListener('DOMContentLoaded',soon);soon();
+})();</script>
+
 
 <!-- TOP NAV -->
 <div class="nav">
@@ -1295,7 +1500,8 @@ tbody td,table,thead th{border-color:rgba(111,154,224,.26) !important;}
 
     <!-- DONE -->
     <div class="page" id="page-done">
-      <div class="sh"><div class="st">☑️ Done <span>List</span></div></div>
+      <div class="sh"><div class="st">☑️ Done <span>List</span></div>
+        <div class="sw" style="margin-left:auto;"><input id="doneSearch" type="text" placeholder="🔍 Search serial / item..." oninput="renderAll()" class="pg-search"></div></div>
       <div class="tbl-wrap" id="doneWrap"></div>
     </div>
 
@@ -1308,11 +1514,6 @@ tbody td,table,thead th{border-color:rgba(111,154,224,.26) !important;}
     <div class="page" id="page-manage">
 
       <div id="manageContent">
-      <div class="sh"><div class="st">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent2)"><circle cx="12" cy="12" r="3" fill="rgba(251,191,36,.2)"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        Manage <span>System</span></div>
-      </div>
-
       <div class="manage-subtabs">
         <div class="manage-subtab active" id="msub-tab-entry" onclick="switchManageSub('entry')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -1460,6 +1661,7 @@ tbody td,table,thead th{border-color:rgba(111,154,224,.26) !important;}
                font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;"
         onfocus="this.style.borderColor='var(--accent)';this.style.boxShadow='0 0 0 3px var(--glow)'"
         onblur="this.style.borderColor='var(--border2)';this.style.boxShadow='none'">
+      <button type="button" id="unBulkDelBtn" class="bd-pagebtn" style="display:none;margin-left:8px;" title="Delete data (Admin only)" onclick="event.stopPropagation();openBadgeDel('unassigned')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg> Delete</button>
     </div>
   </div>
   <div class="tbl-wrap" id="unWrap"></div>
@@ -1656,19 +1858,29 @@ tbody td,table,thead th{border-color:rgba(111,154,224,.26) !important;}
 
 <!-- SERIAL / MAC HISTORY MODAL -->
 <div class="mbg" id="serialHistModal" onclick="if(event.target===this)closeSerialHist()">
-  <div class="modal" style="max-width:1000px;width:95%;height:94vh;max-height:94vh;display:flex;flex-direction:column;">
+  <div class="modal" style="max-width:900px;width:95%;height:auto;max-height:94vh;display:flex;flex-direction:column;">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;">
       <h3 style="margin:0;display:flex;align-items:center;gap:8px;">🕓 Device History <span id="serialHistTitle" style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--accent2);background:rgba(59,130,246,.1);padding:3px 10px;border-radius:7px;"></span></h3>
       <button onclick="closeSerialHist()" style="background:rgba(198,40,40,.1);border:1.5px solid rgba(198,40,40,.25);color:#b91c1c;border-radius:7px;width:28px;height:28px;cursor:pointer;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;" onmouseover="this.style.background='#b91c1c';this.style.color='#fff'" onmouseout="this.style.background='rgba(198,40,40,.1)';this.style.color='#b91c1c'">✕</button>
     </div>
     <div id="serialHistName" style="font-family:'outfit',sans-serif;font-size:15px;font-weight:800;color:var(--text);margin:6px 0 2px;display:flex;align-items:center;gap:8px;"></div>
-    <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Complete movement history of this device since Entry — which date it was given to whom.</div>
     <div id="serialHistDetails" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-bottom:8px;"></div>
-    <div id="serialHistBody" class="tbl-wrap" style="overflow:auto;flex:1;"></div>
+    <div id="serialHistBody" class="tbl-wrap" style="overflow:auto;flex:0 1 auto;min-height:0;"></div>
   </div>
 </div>
 
 <div id="toast"></div>
+<script>
+/* FIX: stale local copy (old Sheets/July data) must never be merged back into Firebase. One time per browser:
+   keep the old copy aside (inv7_stale_copy, used by the recovery below) and start from Firebase's live data. */
+(function(){try{
+  if(localStorage.getItem('inv7_fix_dec3'))return;
+  var o={inv7:localStorage.getItem('inv7'),base:localStorage.getItem('inv7_base'),dirty:localStorage.getItem('inv7_dirty'),at:Date.now()};
+  localStorage.setItem('inv7_stale_copy',JSON.stringify(o));
+  localStorage.removeItem('inv7');localStorage.removeItem('inv7_base');localStorage.removeItem('inv7_dirty');
+  localStorage.setItem('inv7_fix_dec3',String(Date.now()));
+}catch(e){}})();
+</script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getDatabase, ref, set, onValue, runTransaction, remove, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
@@ -1690,6 +1902,7 @@ tbody td,table,thead th{border-color:rgba(111,154,224,.26) !important;}
   window._firebaseSet = set;
   window._firebaseOnValue = onValue;
   window._firebaseTx = runTransaction;
+  window._firebaseGet = get;
   window._firebaseReady = true;
 
   // ── 1) Inventory real-time sync
@@ -2075,11 +2288,38 @@ let D={unassigned:[],deleted:[],done:[],serialLog:{}};
 ensureEngKeys();
 
 // ── SERIAL / MAC HISTORY LOG ───────────────────────────────────────────
+function unAddedISO(it){
+  if(!it)return '';
+  if(it.dateAdded)return it.dateAdded;
+  if(it.date)return it.date;
+  const lg=(D.serialLog&&D.serialLog[it.serial])||[];
+  const en=lg.find(x=>x.action==='Entry');
+  return en?en.date:'';
+}
+function unAddedFmt(it){
+  const iso=unAddedISO(it);if(!iso)return '—';
+  const d=new Date(iso);if(isNaN(d))return '—';
+  const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return String(d.getDate()).padStart(2,'0')+' '+m[d.getMonth()]+' '+d.getFullYear();
+}
 function logSerial(serial,action,detail){
   if(!serial)return;
   if(!D.serialLog)D.serialLog={};
   if(!D.serialLog[serial])D.serialLog[serial]=[];
   D.serialLog[serial].push({date:new Date().toISOString(),action,detail:detail||'',by:_currentUser||'unknown'});
+}
+// Device History: short form of the Details text (display only — saved data stays as it is)
+function shortHistDetail(d){
+  const cap1=x=>x.replace(/^reserved$/i,'Reserved');
+  return String(d||'')
+    .replace(/^Provided to (.+?) from (.+?) \(In-Hand\) and assigned to ticket /,(m,t,f)=>cap1(f)+' → '+t+' · ')
+    .replace(/^Moved from (.+?) to (.+?) and assigned to ticket /,'$1 → $2 · ')
+    .replace(/^assigned to ticket /,'')
+    .replace(/(?: \([^()]*\))? — Tech: .+?, Engineer: .*$/,'')
+    .replace(/^(?:Auto-r|R)eturned from (.+?) to (.+?) \(In-Hand\)/,'$1 → $2')
+    .replace(/ — Ticket (.+?) completed without (?:using )?this device$/,' · $1 · Not used')
+    .replace(/^Assigned to (.+?) \(In-Hand\)$/,'Assigned to $1')
+    .replace(/^Marked Done — Tech: (.+?), Client: .+?, Ticket: /,'$1 · ');
 }
 function serialHistColor(action){
   switch(action){
@@ -2166,7 +2406,7 @@ function showSerialHistory(serial){
         <td class="tm">${i+1}</td>
         <td class="tt" style="white-space:nowrap;">${fdt(h.date)}</td>
         <td class="tm" style="font-weight:800;color:${serialHistColor(h.action)};">${e(h.action)}</td>
-        <td class="tm">${e(h.detail||'—')}</td>
+        <td class="tm sh-det">${e(shortHistDetail(h.detail)||'—')}</td>
         <td class="tm" style="font-weight:700;">${e(h.by?cap(h.by):'—')}</td>
       </tr>`).join('')}
     </tbody></table>`;
@@ -2324,7 +2564,7 @@ async function pushNow(){
   }catch(err){setSheetsIndicator('error');}
 }
 async function pullFromSheets(force){
-  if(typeof _fbGood==='function' && _fbGood()) return false;   // Firebase is primary; Sheets is a backup copy only
+  if(window._firebaseReady || (typeof _fbGood==='function' && _fbGood())) return false;   // Firebase is primary; Sheets is a backup copy only (never adopt it: it can be stale)
   const url=getUrl();if(!url)return false;
   try{
     const resp=await fetch(url+'?action=getData',{method:'GET',cache:'no-store'});
@@ -2421,6 +2661,7 @@ function saveNewItem(){
   const hidIdx=HIDDEN_ITEMS.indexOf(val);if(hidIdx!==-1){HIDDEN_ITEMS.splice(hidIdx,1);saveHiddenItems();}CUSTOM_ITEMS.push(val);saveCustomItems();document.getElementById('newItemInput').value='';renderItemDeleteDropdown();toast(`✅ "${val}" added to item list`);
 }
 function deleteSelectedItem(){
+  if(_currentUser!=='admin'){authError();return;}
   const sel=document.getElementById('deleteItemSelect');
   const nm=sel.value;
   if(!nm){toast('⚠️ Please select an item to delete');return;}
@@ -2431,6 +2672,7 @@ function deleteSelectedItem(){
   renderItemDeleteDropdown();renderAll();toast(`🗑 "${nm}" removed from item list`);
 }
 function deleteCustomItem(i){
+  if(_currentUser!=='admin'){authError();return;}
   const nm=CUSTOM_ITEMS[i];if(!confirm(`Remove "${nm}"?`))return;
   CUSTOM_ITEMS.splice(i,1);saveCustomItems();
   if(!HIDDEN_ITEMS.includes(nm)){HIDDEN_ITEMS.push(nm);saveHiddenItems();}
@@ -2630,6 +2872,7 @@ function clearAllDeleted(){
   toast(`🗑 ${count} item(s) cleared — still in Sheets`);
 }
 function permDeleteItem(id){
+  if(_currentUser!=='admin'){authError();return;}
   if(!confirm('Permanently delete this item?\nIt cannot be restored.')) return;
   D.deleted = (D.deleted||[]).filter(x => x.id !== id);
   save();
@@ -2639,7 +2882,7 @@ function permDeleteItem(id){
 function sq(){
   const activePage=document.querySelector('.page.active');
   if(activePage){
-    const inp=activePage.querySelector('#sb, .eng-search');
+    const inp=activePage.querySelector('#sb, .eng-search, #doneSearch');
     if(inp)return inp.value.trim().toLowerCase();
   }
   return '';
@@ -2668,6 +2911,7 @@ ENGS.forEach(eng => {
 document.getElementById('b-radio').textContent = radioCount;
 const dvBadge=document.getElementById('b-deleted-view');
   if(dvBadge) dvBadge.textContent=(D.deleted||[]).length;
+  try{bdRefreshIcons();bdAdminOnlyUI();}catch(_){}
 
   const all=[...(D.unassigned||[]),...(D.done||[]),...ENGS.flatMap(eng=>D[eng]||[])];
   const dataNms=[...new Set(all.map(i=>i.name).filter(Boolean))];
@@ -2687,7 +2931,7 @@ const dvBadge=document.getElementById('b-deleted-view');
     const engQ = prevSearch.trim().toLowerCase();
 
     let items=D[eng]||[];
-    if(engQ)items=items.filter(i=>i.name.toLowerCase().includes(engQ)||i.serial.toLowerCase().includes(engQ));
+    if(engQ)items=items.filter(i=>i.name.toLowerCase().includes(engQ)||i.serial.toLowerCase().includes(engQ)||String(i.ticket||'').toLowerCase().includes(engQ));
     const isMyPage = _currentUser === eng;
     const sheetsIconHtml = isMyPage ? `<span class="sheets-eng-icon" title="Google Apps Script URL" onclick="openSheetsUrlModal()" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:rgba(15,157,88,.12);border:1.5px solid rgba(15,157,88,.3);margin-left:8px;vertical-align:middle;flex-shrink:0;transition:all .18s;" onmouseover="this.style.background='rgba(15,157,88,.22)'" onmouseout="this.style.background='rgba(15,157,88,.12)'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="3" fill="#0f9d58" opacity="0.2"/><rect x="3" y="3" width="18" height="18" rx="3" stroke="#0f9d58" stroke-width="1.8" fill="none"/><rect x="7" y="7" width="4" height="2.5" rx=".5" fill="#0f9d58"/><rect x="13" y="7" width="4" height="2.5" rx=".5" fill="#0f9d58" opacity=".7"/><rect x="7" y="11" width="4" height="2.5" rx=".5" fill="#0f9d58" opacity=".85"/><rect x="13" y="11" width="4" height="2.5" rx=".5" fill="#0f9d58" opacity=".6"/><rect x="7" y="15" width="10" height="2.5" rx=".5" fill="#0f9d58" opacity=".5"/></svg></span>` : '';
     const canDoActions = canAct('provide', eng);
@@ -2698,17 +2942,17 @@ const dvBadge=document.getElementById('b-deleted-view');
       <tbody>${items.map((it,i)=>`<tr data-status="${it.status}" class="${it.status==='Provided'?'provided-highlight':''}">
         <td class="tm">${i+1}</td>
         <td class="tn">${hl(it.name,engQ)}</td>
-        <td class="ts" style="font-weight:700;cursor:pointer;" title="Click = copy • Double-click = history" onclick="event.stopPropagation();copySerial('${it.serial}')" ondblclick="event.stopPropagation();showSerialHistory('${it.serial}')">${hl(it.serial,engQ)}</td>
+        <td class="ts${it.status==='Provided'?' ts-prov':''}" style="font-weight:700;cursor:pointer;" title="Click = copy • Double-click = history" onclick="event.stopPropagation();copySerial('${it.serial}')" ondblclick="event.stopPropagation();showSerialHistory('${it.serial}')">${hl(it.serial,engQ)}${it.ticket&&it.status==='Provided'?`<div class="tk-sub" title="Linked ticket${it.client?' · '+e(it.client):''}">${hl(it.ticket,engQ)}</div>`:''}</td>
         <td><span class="status ${it.status==='IN-Hand'?'si':it.status==='Done'?'sd':'sp'}">${it.status}</span></td>
         <td class="tm">${e(it.tech||'—')}</td>
-        <td class="tt">${fd(it.date)}</td>
+        <td class="tt">${fd(it.date)}${(it.date&&it.status==='Provided')?`<div class="tt-time" style="font-size:10px !important;font-weight:800 !important;color:#c2410c !important;line-height:1.1 !important;margin-top:1px;font-family:'Exo 2',sans-serif !important">${new Date(it.date).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true})}</div>`:''}</td>
         <td class="tm">${e(it.remarks||'')}</td>
         <td><div class="ar">
           ${canDoActions&&it.status==='IN-Hand'?`<button class="ab p" onclick="event.stopPropagation();authGuard('provide','${eng}',()=>openProvModal('${eng}','${it.id}'))">↗ Provide</button>`:''}
-          ${_currentUser==='admin'?`<button class="ab" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;" onclick="event.stopPropagation();openShiftModal('${eng}','${it.id}')">🔀 Shift</button>`:''}
           ${canDoActions&&it.status!=='Done'?`<button class="ab d" onclick="event.stopPropagation();authGuard('done','${eng}',()=>openDM('${eng}','${it.id}'))">✅ Done</button>`:''}
           ${canDoActions&&it.status!=='IN-Hand'?`<button class="ab r" onclick="event.stopPropagation();authGuard('return','${eng}',()=>returnIH('${eng}','${it.id}'))">↩ Return</button>`:''}
-          ${canDoActions?`<button class="ab x" onclick="event.stopPropagation();authGuard('delete','${eng}',()=>delDev('${eng}','${it.id}'))">🗑</button>`:''}
+          ${_currentUser==='admin'?`<button class="ab ab-shift-sm" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;" onclick="event.stopPropagation();openShiftModal('${eng}','${it.id}')">🔀 Shift</button>`:''}
+          ${(canDoActions&&_currentUser==='admin')?`<button class="ab x" onclick="event.stopPropagation();authGuard('delete','${eng}',()=>delDev('${eng}','${it.id}'))">🗑</button>`:''}
         </div></td>
       </tr>`).join('')}</tbody></table>`;
 
@@ -2757,7 +3001,7 @@ const dvBadge=document.getElementById('b-deleted-view');
     <td><span class="tag-e">${e(it.engineer||'')}</span></td>
     <td class="tt">${fd(it.date)}</td>
     <td class="tm">${e(it.remarks||'')}</td>
-    <td><button class="ab x" onclick="delDone('${it.id}')">🗑</button></td>
+    <td>${_currentUser==='admin'?`<button class="ab x" onclick="delDone('${it.id}')">🗑</button>`:''}</td>
   </tr>`).join('')}</tbody></table>`;
 
   // All Equipment
@@ -2806,15 +3050,19 @@ const dvBadge=document.getElementById('b-deleted-view');
   });
   const uw=document.getElementById('unWrap');
   if(uw){
-    if(!un.length)uw.innerHTML=`<div class="empty"><div class="ico">🔓</div><div>No unassigned devices.</div><div class="sub">Add devices from Entry to see them here.</div></div>`;
-    else uw.innerHTML=`<table><thead><tr><th>#</th><th>Item Name</th><th>Serial / MAC</th><th>Remarks</th><th>Assign To →</th><th></th></tr></thead><tbody>${un.map((it,i)=>`<tr>
+    if(!un.length){uw.__unHtml=null;uw.innerHTML=`<div class="empty"><div class="ico">🔓</div><div>No unassigned devices.</div><div class="sub">Add devices from Entry to see them here.</div></div>`;}
+    else{const _unHtml=`<table class="un-fixed"><thead><tr><th class="un-w-n">#</th><th>Item Name</th><th class="un-w-s">Serial / MAC</th><th class="un-w-d">Date Added</th><th>Remarks</th><th class="un-w-a">Assign To →</th><th class="un-w-x"></th></tr></thead><tbody>${un.map((it,i)=>`<tr>
       <td class="tm">${i+1}</td>
       <td class="tn">${hl(it.name,q)}${it._prevEngineer?`<div style="font-size:9.5px;color:var(--muted);font-weight:600;margin-top:2px;">Previously: ${e(cap(it._prevEngineer))} (deleted user)</div>`:''}</td>
       <td class="ts" style="cursor:pointer;" title="Click = copy • Double-click = history" onclick="event.stopPropagation();copySerial('${it.serial}')" ondblclick="event.stopPropagation();showSerialHistory('${it.serial}')">${hl(it.serial,q)}</td>
+      <td class="tm" style="color:#1a4fa0;font-weight:800;white-space:nowrap;">${unAddedFmt(it)}</td>
       <td class="tm">${e(it.remarks||'')}</td>
-      <td><div class="ar">${ENGS.filter(eng=>canAct('assign',eng)).map(eng=>`<button class="ab" onclick="authGuard('assign','${eng}',()=>assignPool('${it.id}','${eng}'))">${cap(eng)}</button>`).join('')}</div></td>
-      <td>${canAct('delete',null)?`<button class="ab x" onclick="authGuard('delete',null,()=>delPool('${it.id}'))">🗑</button>`:''}</td>
+      <td style="white-space:nowrap;"><div class="ar">${ENGS.filter(eng=>canAct('assign',eng)).map(eng=>`<button class="ab" onclick="authGuard('assign','${eng}',()=>assignPool('${it.id}','${eng}'))">${cap(eng)}</button>`).join('')}</div></td>
+      <td>${(canAct('delete',null)&&_currentUser==='admin')?`<button class="ab x" onclick="authGuard('delete',null,()=>delPool('${it.id}'))">🗑</button>`:''}</td>
     </tr>`).join('')}</tbody></table>`;
+      const _tb=uw.querySelector('table');
+      if(!(uw.__unHtml===_unHtml&&_tb&&_tb.dataset.enh)){uw.innerHTML=_unHtml;uw.__unHtml=_unHtml;}
+    }
   }
 
   // Deleted
@@ -3027,7 +3275,7 @@ function updatePreview(){
 function addPool(){
   const{name,brand,serials,remarks}=getForm();
   if(!name||!serials.length){alert('Please enter Item Name and at least one Serial!');return;}
-  serials.forEach(serial=>{D.unassigned.unshift({id:gid(),name,brand,serial,remarks});logSerial(serial,'Entry',`Added to inventory — "${name}"`);});
+  serials.forEach(serial=>{D.unassigned.unshift({id:gid(),name,brand,serial,remarks,dateAdded:new Date().toISOString()});logSerial(serial,'Entry',`Added to inventory — "${name}"`);});
   save();clearForm();renderAll();toast(`📤 ${serials.length} device(s) added to Unassigned`);
 }
 function assignPool(itemId,eng){
@@ -3041,8 +3289,9 @@ function assignPool(itemId,eng){
 function returnIH(eng,id){
   const it=(D[eng]||[]).find(x=>x.id===id);if(!it)return;
   const prevTech=it.tech||'technician';
-  it.status='IN-Hand';it.tech='';it.date=new Date().toISOString();
-  logSerial(it.serial,'Returned',`Returned from ${prevTech} to ${cap(eng)} (In-Hand)`);
+  const prevTk=it.ticket||'';
+  it.status='IN-Hand';it.tech='';it.ticket='';it.client='';it.date=new Date().toISOString();
+  logSerial(it.serial,'Returned',`Returned from ${prevTech} to ${cap(eng)} (In-Hand)`+(prevTk?` — Ticket ${prevTk} released`:''));
   save();renderAll();
   toast(`↩ ${it.serial} has been returned from ${prevTech}`);
 }
@@ -3095,7 +3344,162 @@ function confirmDone(){
 let _delPending = null;
 let _delSelectedReason = '';
 
+/* ===== ADMIN-ONLY BADGE DELETE (All Equipment / Radio / Done / Deleted) ===== */
+const BD_RADIO=['epmp cambium integrate radio sm-180','epmp cambium eforce300 with dish','epmp cambium eforce200','nano airfiber 5xhd','nano power beam-m5 620','nano power beam-400','nano rocket ac-lite'];
+const BD_KEEP_DATE='2026-12-02';   // 2 December er entry default-e protected
+const BD_TABS={'tab-all':'all','tab-radio':'radio','tab-done':'done','tab-deleted-view':'deleted-view'};
+const BD_TITLES={'unassigned':'Unassigned Equipment','all':'All Equipment','radio':'Radio Device','done':'Done List','deleted-view':'Deleted Items'};
+let _bd={scope:'',rows:[],sel:new Set(),vis:[]};
+function bdIsAdmin(){return _currentUser==='admin';}
+function bdIsRadio(it){return !!(it&&it.name&&BD_RADIO.some(r=>String(it.name).toLowerCase().includes(r)));}
+function bdDay(iso){
+  if(!iso)return '';const d=new Date(iso);if(isNaN(d))return '';
+  const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function bdMonthLabel(k){
+  if(!k)return 'No date';const [y,m]=k.split('-');
+  return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]+' '+y;
+}
+function bdCollect(scope){
+  const rows=[];
+  const push=(list,label,arr)=>(arr||[]).forEach(it=>rows.push({list,label,it,day:bdDay(list==='unassigned'?(unAddedISO(it)||it._deletedAt):(it.date||it._deletedAt))}));
+  if(scope==='all'){ENGS.forEach(en=>push(en,cap(en),D[en]));push('unassigned','Unassigned',D.unassigned);push('done','Done',D.done);}
+  else if(scope==='radio'){ENGS.forEach(en=>push(en,cap(en),(D[en]||[]).filter(bdIsRadio)));push('unassigned','Unassigned',(D.unassigned||[]).filter(bdIsRadio));}
+  else if(scope==='done'){push('done','Done',D.done);}
+  else if(scope==='unassigned'){push('unassigned','Unassigned',D.unassigned);}
+  else if(scope==='deleted-view'){push('deleted','Deleted',D.deleted);}
+  return rows;
+}
+function bdLocked(r){
+  if(r.it.id==null)return true;
+  const keepDate=document.getElementById('bdKeepDate').value;
+  if(keepDate && r.day===keepDate)return true;
+  if(_bd.scope==='all' && document.getElementById('bdKeepRadio').checked && bdIsRadio(r.it))return true;
+  return false;
+}
+function openBadgeDel(scope){
+  if(!bdIsAdmin()){authError();return;}
+  _bd={scope,rows:bdCollect(scope),sel:new Set(),vis:[]};
+  document.getElementById('bdTitle').textContent='Delete — '+BD_TITLES[scope];
+  document.getElementById('bdSub').textContent=scope==='deleted-view'
+    ?'Deleted Items theke shoshomoy permanent delete hoy. Month filter diye bachai korun, tarpor Delete korun.'
+    :'Month bachai korun (jemon July), tarpor "Delete All Shown" ba individual tick diye "Delete Selected". Sobuj/🔒 row gulo protected — delete hobe na.';
+  const months={};_bd.rows.forEach(r=>{const k=r.day?r.day.slice(0,7):'';months[k]=(months[k]||0)+1;});
+  const keys=Object.keys(months).sort();
+  document.getElementById('bdMonth').innerHTML='<option value="*">All months ('+_bd.rows.length+')</option>'+keys.map(k=>'<option value="'+k+'">'+bdMonthLabel(k)+' ('+months[k]+')</option>').join('');
+  document.getElementById('bdSearch').value='';
+  document.getElementById('bdKeepDate').value=BD_KEEP_DATE;
+  document.getElementById('bdKeepRadio').checked=true;
+  document.getElementById('bdPerm').checked=false;
+  document.getElementById('bdKeepRadioWrap').style.display=scope==='all'?'':'none';
+  document.getElementById('bdPermWrap').style.display=scope==='deleted-view'?'none':'';
+  document.getElementById('bdModal').classList.add('open');
+  bdRender();
+}
+function closeBadgeDel(){document.getElementById('bdModal').classList.remove('open');_bd.sel=new Set();}
+function bdRender(){
+  const mo=document.getElementById('bdMonth').value;
+  const q=document.getElementById('bdSearch').value.trim().toLowerCase();
+  _bd.vis=[];
+  _bd.rows.forEach((r,i)=>{
+    if(mo!=='*' && (r.day?r.day.slice(0,7):'')!==mo)return;
+    if(q){const t=[r.it.name,r.it.serial,r.it.client,r.it.ticket,r.it.tech,r.label].join(' ').toLowerCase();if(!t.includes(q))return;}
+    _bd.vis.push(i);
+  });
+  // drop selections that are hidden or locked
+  const ok=new Set(_bd.vis.filter(i=>!bdLocked(_bd.rows[i])));
+  _bd.sel=new Set([..._bd.sel].filter(i=>ok.has(i)));
+  const list=document.getElementById('bdList');
+  if(!_bd.vis.length){list.innerHTML='<div style="padding:30px;text-align:center;color:var(--muted);font-weight:700;">Kono data nei.</div>';}
+  else{
+    list.innerHTML='<table><thead><tr><th style="width:30px"><input type="checkbox" onchange="bdSelAll(this.checked)" '+(ok.size&&_bd.sel.size===ok.size?'checked':'')+'></th><th>#</th><th>Item</th><th>Serial / MAC</th><th>In</th><th>Client</th><th>Date</th></tr></thead><tbody>'+
+    _bd.vis.map((i,n)=>{const r=_bd.rows[i],lk=!ok.has(i);
+      return '<tr class="'+(lk?'bd-locked':'')+'"><td>'+(lk?'🔒':'<input type="checkbox" '+(_bd.sel.has(i)?'checked':'')+' onchange="bdToggle('+i+',this.checked)">')+'</td><td>'+(n+1)+'</td><td>'+e(r.it.name)+'</td><td>'+e(r.it.serial)+'</td><td>'+e(r.label)+'</td><td>'+e(r.it.client||'')+'</td><td>'+(r.day||'—')+'</td></tr>';}).join('')+'</tbody></table>';
+  }
+  const allN=ok.size;
+  document.getElementById('bdInfo').textContent=_bd.vis.length+' shown · '+_bd.sel.size+' selected · '+(_bd.vis.length-allN)+' protected';
+  document.getElementById('bdBtnSel').disabled=!_bd.sel.size;
+  document.getElementById('bdBtnSel').textContent='Delete Selected ('+_bd.sel.size+')';
+  document.getElementById('bdBtnAll').disabled=!allN;
+  document.getElementById('bdBtnAll').textContent='Delete All Shown ('+allN+')';
+}
+function bdToggle(i,on){if(on)_bd.sel.add(i);else _bd.sel.delete(i);bdRender();}
+function bdSelAll(on){_bd.sel=new Set();if(on)_bd.vis.forEach(i=>{if(!bdLocked(_bd.rows[i]))_bd.sel.add(i);});bdRender();}
+function bdRun(mode){
+  if(!bdIsAdmin()){authError();return;}
+  const idxs=mode==='all'?_bd.vis.filter(i=>!bdLocked(_bd.rows[i])):[..._bd.sel].filter(i=>!bdLocked(_bd.rows[i]));
+  if(!idxs.length)return;
+  const perm=_bd.scope==='deleted-view'||document.getElementById('bdPerm').checked;
+  const msg='Delete '+idxs.length+' item(s) from "'+BD_TITLES[_bd.scope]+'"?\n\n'+(perm?'⚠ PERMANENT — restore kora jabe na.':'Deleted Items-e move hobe (restore kora jabe).');
+  if(!confirm(msg))return;
+  const byList={},labels={};
+  idxs.forEach(i=>{const r=_bd.rows[i];(byList[r.list]=byList[r.list]||new Set()).add(r.it.id);labels[r.list]=r.label;});
+  let n=0;
+  Object.keys(byList).forEach(list=>{
+    const arr=list==='deleted'?D.deleted:D[list];if(!arr)return;
+    const ids=byList[list],keep=[];
+    arr.forEach(it=>{
+      if(it.id!=null && ids.has(it.id)){
+        n++;
+        if(!perm && list!=='deleted'){
+          sendToDeleted({...it,status:list==='done'?'Done':list==='unassigned'?'Unassigned':it.status,_deleteReason:'Admin bulk delete'},labels[list]);
+          logSerial(it.serial,'Deleted','Deleted from '+labels[list]+' by admin (bulk)');
+        }
+      }else keep.push(it);
+    });
+    if(list==='deleted')D.deleted=keep;else D[list]=keep;
+  });
+  save();renderAll();
+  const dt=document.getElementById('tab-deleted-view');
+  if(dt && dt.classList.contains('active'))renderDeletedViewPage();
+  closeBadgeDel();
+  toast('🗑 '+n+' item deleted'+(perm?' permanently':' — Deleted Items-e move hoyeche'));
+}
+function bdAdminOnlyUI(){
+  const adm=bdIsAdmin();
+  const RXO=/delDev\(|delDone\(|delPool\(|deleteLanHistEntry|deleteLanOthersHistEntry|permDeleteItem|deleteSelectedItem|deleteCustomItem|deleteEngineerUser|clearAllDeleted|openDelReason|Clear all deleted/;
+  document.querySelectorAll('[onclick]').forEach(el=>{
+    const oc=el.getAttribute('onclick')||'';
+    if(!RXO.test(oc))return;
+    if(!adm){el.style.setProperty('display','none','important');el.dataset.admHide='1';}
+    else if(el.dataset.admHide){el.style.removeProperty('display');delete el.dataset.admHide;}
+  });
+  const sec=document.getElementById('deleteItemSection');
+  if(sec){const lab=sec.previousElementSibling;[sec,lab].forEach(x=>{if(x)x.style.display=adm?'':'none';});}
+}
+const BD_PAGES={'page-all':'all','page-radio':'radio','page-done':'done'};
+function bdRefreshIcons(){
+  const adm=bdIsAdmin();
+  const _ub=document.getElementById('unBulkDelBtn');if(_ub)_ub.style.display=adm?'inline-flex':'none';
+  // remove any old sidebar icons
+  document.querySelectorAll('.sidebar .tab .bdel').forEach(x=>x.remove());
+  document.querySelectorAll('#page-deleted-view .bd-pagebtn').forEach(x=>x.remove());
+  Object.keys(BD_PAGES).forEach(pid=>{
+    const pg=document.getElementById(pid);if(!pg)return;
+    let btn=pg.querySelector(':scope > .bd-pagebtn, .sh .bd-pagebtn');
+    if(!adm){if(btn)btn.remove();return;}
+    if(btn)return;
+    let sh=pg.querySelector('.sh');
+    btn=document.createElement('button');btn.type='button';btn.className='bd-pagebtn';
+    btn.title='Delete data (Admin only)';
+    btn.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg> Delete';
+    btn.onclick=ev=>{ev.stopPropagation();openBadgeDel(BD_PAGES[pid]);};
+    if(sh){
+      // keep it right-aligned next to existing controls
+      const right=[...sh.children].find(c=>c.style&&c.style.marginLeft==='auto');
+      if(right)right.appendChild(btn);else{btn.style.marginLeft='auto';sh.appendChild(btn);}
+    }else{
+      const wrap=document.createElement('div');wrap.className='sh';wrap.style.justifyContent='flex-end';
+      wrap.appendChild(btn);pg.insertBefore(wrap,pg.firstChild);
+    }
+  });
+}
+setInterval(()=>{try{bdRefreshIcons();bdAdminOnlyUI();}catch(_){}},400);
+
+
+
 function openDelReason(type, eng, id){
+  if(_currentUser!=='admin'){authError();return;}
   _delPending = {type, eng, id};
   _delSelectedReason = '';
   document.querySelectorAll('.del-reason-opt').forEach(o=>o.classList.remove('selected'));
@@ -3116,6 +3520,7 @@ function selectDelReason(el, val){
   else{customBox.classList.remove('show');}
 }
 function confirmDelReason(){
+  if(_currentUser!=='admin'){closeDelReason();authError();return;}
   if(!_delPending){closeDelReason();return;}
   let reason = _delSelectedReason;
   if(reason==='__custom__'){
@@ -3277,14 +3682,18 @@ function confirmShiftDest(newEng){
   toast(`🔀 "${item.serial}" shifted to ${cap(newEng)}`);
 }
 
+let _delQ='';
 function renderDeletedViewPage(){
   const page = document.getElementById('page-deleted-view');
   if(!page) return;
-  const del = D.deleted || [];
+  const _delAll = D.deleted || [];
+  const _dq = (_delQ||'').trim().toLowerCase();
+  const del = _dq ? _delAll.filter(i=>[i.name,i.serial,i._deletedFrom,i._deletedBy,i._deleteReason].join(' ').toLowerCase().includes(_dq)) : _delAll;
   const canManage = _currentUser === 'admin';
   let html = `<div class="sh">
     <div class="st">🗑 Deleted <span>Items</span></div>
-    <div style="font-size:12px;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;margin-left:auto;display:flex;align-items:center;gap:6px;">`;
+    <div style="font-size:12px;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;margin-left:auto;display:flex;align-items:center;gap:6px;">
+    <div class="sw"><input id="delSearch" type="text" class="pg-search" placeholder="🔍 Search serial / item..." value="${e(_delQ)}" oninput="_delQ=this.value;const _p=this.selectionStart;renderDeletedViewPage();const _n=document.getElementById('delSearch');if(_n){_n.focus();try{_n.setSelectionRange(_p,_p);}catch(_e){}}"></div>`;
   if(canManage){
     html += `<button onclick="if(confirm('Clear all deleted items?')){D.deleted=[];save();renderAll();renderDeletedViewPage();toast('🗑 All cleared');}" style="padding:6px 14px;background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;border:none;border-radius:8px;font-family:'outfit',sans-serif;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(185,28,28,.25);transition:all .18s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform=''">🗑 Clear All</button>`;
   } else {
@@ -3292,7 +3701,7 @@ function renderDeletedViewPage(){
   }
   html += `</div></div>`;
   if(!del.length){
-    html += `<div class="tbl-wrap"><div class="empty"><div class="ico">🗑</div><div>No deleted items.</div></div></div>`;
+    html += `<div class="tbl-wrap"><div class="empty"><div class="ico">🗑</div><div>${_dq?'No matching deleted items.':'No deleted items.'}</div></div></div>`;
   } else {
     html += `<div class="tbl-wrap"><table><thead><tr>
       <th>#</th><th>Item Name</th><th>Serial / MAC</th><th>Was In</th><th>Status</th>
@@ -3491,7 +3900,7 @@ async function syncToSheetsInline(){
   let remoteData=null,remoteVer=0;
   try{const chk=await fetch(url+'?action=getData',{method:'GET',cache:'no-store'});const txt=await chk.text();const rem=JSON.parse(txt);if(rem&&!rem.error){remoteData=rem;remoteVer=rem._version||0;}}catch(e){}
   const localItems=countItems(D);const remoteItems=remoteData?countItems(remoteData):0;
-  if(remoteItems>0&&remoteVer>=(D._version||0)&&!_fbGood()){
+  if(remoteItems>0&&remoteVer>=(D._version||0)&&!_fbGood()&&!window._firebaseReady){
     const _pv=D._version||0;D=remoteData;_lastVersion=remoteVer;localStorage.setItem('inv7',JSON.stringify(D));if(remoteVer>_pv){try{fbPushInventory().catch(()=>{});}catch(e){}}renderAll();
     statusEl.innerHTML='<span style="color:var(--green)">✅ Connected! Shared data loaded.</span>';
     toast('✅ Connected — shared data loaded!');setSyncIndicator('ok');setTimeout(()=>setSyncIndicator('idle'),4000);startPolling();return;
@@ -3538,6 +3947,65 @@ if(_savedUrl){
 
 // ── AUTO PAGE REFRESH (every 10 minutes) ───────────────────────────────
 setInterval(()=>{ location.reload(); }, 10*60*1000);
+</script>
+<script>
+/* ===== RECOVERY: restores ONLY entries made on/after 2 Dec 2026 (Dhaka) that are missing now. Additive, never deletes,
+   never re-adds anything older (July etc.), takes a safety snapshot first. Runs once per browser. ===== */
+(function(){
+const W=Date.parse('2026-12-02T00:00:00+06:00'), FLAG='inv_recov_dec2_v1';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const lists=()=>['unassigned','done'].concat(ENGS);
+function serialsOf(inv){const s=new Set();if(!inv)return s;['unassigned','done','deleted'].concat(ENGS).forEach(k=>(Array.isArray(inv[k])?inv[k]:[]).forEach(it=>{if(it&&it.serial)s.add(it.serial);}));return s;}
+function entered(inv){const o=[],L=(inv&&inv.serialLog)||{};for(const sn in L){if(Array.isArray(L[sn])&&L[sn].some(h=>h&&h.action==='Entry'&&Date.parse(h.date)>=W))o.push(sn);}return o;}
+function find(inv,sn){for(const k of lists()){const it=(Array.isArray(inv[k])?inv[k]:[]).find(x=>x&&x.serial===sn);if(it)return {k,it};}return null;}
+async function sources(){
+  const c=[];
+  try{const o=JSON.parse(localStorage.getItem('inv7_stale_copy')||'null');if(o)['inv7','base'].forEach(f=>{try{const v=JSON.parse(o[f]||'null');if(v)c.push({label:'this device ('+f+')',inv:v});}catch(x){}});}catch(x){}
+  try{
+    const db=window._firebaseDB,ref=window._firebaseRef,get=window._firebaseGet;
+    const j=await (await fetch(db.app.options.databaseURL+'/inventory_backups.json?shallow=true')).json();
+    const keys=Object.keys(j||{}).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)?k>='2026-12-01':(/^before-restore-(\d+)$/.test(k)&&+k.split('-')[2]>=W-864e5));
+    for(const k of keys){try{const v=(await get(ref(db,'inventory_backups/'+k))).val();if(v&&v.data)c.push({label:'Firebase backup '+k,inv:v.data});}catch(x){}}
+  }catch(x){}
+  try{const u=getUrl();if(u){const j=await (await fetch(u+'?action=getData',{cache:'no-store'})).json();if(j&&!j.error)c.push({label:'Google Sheets copy',inv:j});}}catch(x){}
+  return c;
+}
+function panel(plan,c){
+  const old=document.getElementById('recovPanel');if(old)old.remove();
+  const d=document.createElement('div');d.id='recovPanel';
+  d.style.cssText='position:fixed;right:14px;bottom:14px;z-index:99999;max-width:340px;max-height:60vh;overflow:auto;background:#fff;border:2px solid '+(plan.length?'#16a34a':'#94a3b8')+';border-radius:12px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.3);font:600 12px Segoe UI,Arial,sans-serif;color:#0f172a';
+  d.innerHTML='<div style="font-weight:800;font-size:13px;margin-bottom:6px">'+(plan.length?'✅ '+plan.length+' entry (2 Dec+) ferot ana hoyeche':'ℹ️ Restore korar moto missing entry paoa jay nai')+'</div>'
+   +(plan.length?'<div style="font-family:monospace;font-size:11px">'+plan.map(p=>e(p.sn)+' — '+e(p.f.it.name||'')).join('<br>')+'</div>':'')
+   +'<div style="margin-top:6px;color:#475569;font-weight:500">Checked: '+(c.length?c.map(x=>e(x.label)).join(', '):'kono backup source paoa jay nai')+'</div>'
+   +'<div style="margin-top:8px;display:flex;gap:6px"><button style="padding:5px 10px;border:0;border-radius:7px;background:#1a4fa0;color:#fff;cursor:pointer" onclick="runDec2Recovery()">Scan again</button><button style="padding:5px 10px;border:0;border-radius:7px;background:#e2e8f0;cursor:pointer" onclick="this.closest(\'#recovPanel\').remove()">Close</button></div>';
+  document.body.appendChild(d);
+}
+async function run(manual){
+  try{
+    for(let i=0;i<240&&!(window._firebaseGet&&window._fbOkState===true&&(window._fbLastCount||0)>0&&typeof D==='object'&&D);i++)await sleep(500);
+    if(!(window._firebaseGet&&(window._fbLastCount||0)>0))return;
+    if(!manual&&localStorage.getItem(FLAG))return;
+    const c=await sources();c.sort((a,b)=>(b.inv._version||0)-(a.inv._version||0));
+    const have=serialsOf(D),plan=[];
+    c.forEach(src=>entered(src.inv).forEach(sn=>{if(have.has(sn))return;const f=find(src.inv,sn);if(!f)return;have.add(sn);plan.push({sn,f,src});}));
+    if(plan.length){
+      await fbWrite('inventory_backups/before-recovery-'+Date.now(),{at:Date.now(),data:_fbClean(D)});
+      const ids=new Set();lists().forEach(k=>(D[k]||[]).forEach(x=>x&&ids.add(x.id)));
+      if(!D.serialLog)D.serialLog={};
+      plan.forEach(p=>{
+        const dest=lists().includes(p.f.k)?p.f.k:'unassigned';if(!Array.isArray(D[dest]))D[dest]=[];
+        const it=JSON.parse(JSON.stringify(p.f.it));if(ids.has(it.id))it.id=gid();ids.add(it.id);D[dest].unshift(it);
+        const cur=D.serialLog[p.sn]||(D.serialLog[p.sn]=[]),seen=new Set(cur.map(h=>h.date+'|'+h.action));
+        (p.src.inv.serialLog[p.sn]||[]).forEach(h=>{if(h&&Date.parse(h.date)>=W&&!seen.has(h.date+'|'+h.action)){cur.push(h);seen.add(h.date+'|'+h.action);}});
+      });
+      save();try{renderAll();}catch(x){}
+    }
+    localStorage.setItem(FLAG,String(Date.now()));panel(plan,c);
+  }catch(err){console.error('Recovery failed',err);}
+}
+window.runDec2Recovery=()=>run(true);
+run(false);
+})();
 </script>
 
 <!-- LOGIN OVERLAY -->
@@ -4313,6 +4781,7 @@ function confirmLanOthersProv(){
 
 function deleteLanHistEntry(type, origIdx){
   if(_currentUser!=='admin'){authError();return;}
+  if(_currentUser!=='admin'){authError();return;}
   const lan = initLAN(getLAN());
   const h = lan[type].history[origIdx];
   if(!h) return;
@@ -4336,6 +4805,7 @@ function deleteLanHistEntry(type, origIdx){
 }
 
 function deleteLanOthersHistEntry(item, origIdx){
+  if(_currentUser!=='admin'){authError();return;}
   if(_currentUser!=='admin'){authError();return;}
   const lan = initLAN(getLAN());
   const d = lan.others[item];
@@ -5010,6 +5480,28 @@ function pdfFull(){
 </div>
 
 <!-- DELETE REASON MODAL -->
+<!-- ADMIN BADGE DELETE MODAL -->
+<div id="bdModal" onclick="if(event.target===this)closeBadgeDel()">
+  <div class="bd-box">
+    <div class="bd-title">🗑 <span id="bdTitle">Delete Data</span></div>
+    <div class="bd-sub" id="bdSub"></div>
+    <div class="bd-ctrl">
+      <label>📅 Month <select id="bdMonth" onchange="bdRender()"></select></label>
+      <label>🔍 <input type="text" id="bdSearch" placeholder="Serial / item / client..." oninput="bdRender()"></label>
+      <label>🔒 Keep date <input type="date" id="bdKeepDate" onchange="bdRender()"></label>
+      <label id="bdKeepRadioWrap"><input type="checkbox" id="bdKeepRadio" checked onchange="bdRender()"> Radio device rakho</label>
+      <label id="bdPermWrap"><input type="checkbox" id="bdPerm"> Permanent delete (restore hobe na)</label>
+    </div>
+    <div class="bd-list" id="bdList"></div>
+    <div class="bd-foot">
+      <span class="bd-info" id="bdInfo"></span>
+      <button class="bd-btn cancel" onclick="closeBadgeDel()">Cancel</button>
+      <button class="bd-btn sel" id="bdBtnSel" onclick="bdRun('sel')">Delete Selected</button>
+      <button class="bd-btn all" id="bdBtnAll" onclick="bdRun('all')">Delete All Shown</button>
+    </div>
+  </div>
+</div>
+
 <div id="delReasonModal">
   <div class="del-reason-box">
     <div class="del-reason-title">🗑 Delete Item</div>
